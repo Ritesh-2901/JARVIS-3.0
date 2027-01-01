@@ -1,0 +1,24 @@
+# Secrets & local config (NEVER commit!)
+.env
+*.pem
+*.key
+
+# Virtual environment & caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Local user data & backups
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Packaged archives / builds
+*.zip
+dist/
+build/
+*.spec

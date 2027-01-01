@@ -1,0 +1,18 @@
+name: JARVIS 3.0 CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pydantic python-dotenv httpx psutil numpy fastapi uvicorn websockets
+      - run: python -m unittest tests/test_jarvis_suite.py tests/test_master_v2_suite.py tests/test_ai_lab.py tests/test_universal_scanner.py tests/test_qa_devops.py -v

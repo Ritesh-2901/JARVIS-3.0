@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Coding Mode",
+    "trigger_phrase": "coding mode",
+    "steps": [
+      {"tool": "open_app", "arguments": {"app_name": "vscode"}},
+      {"tool": "get_system_stats", "arguments": {}}
+    ]
+  },
+  {
+    "name": "Study Mode",
+    "trigger_phrase": "study mode",
+    "steps": [
+      {"tool": "start_timer", "arguments": {"duration_sec": 1500, "label": "Study Session (25 min)"}},
+      {"tool": "list_reminders", "arguments": {"include_done": false}}
+    ]
+  },
+  {
+    "name": "Portfolio Check",
+    "trigger_phrase": "portfolio check",
+    "steps": [
+      {"tool": "open_app", "arguments": {"app_name": "vscode"}},
+      {"tool": "check_web_responsive", "arguments": {"url_or_path": "desktop/Portfolio/index.html"}}
+    ]
+  }
+]
