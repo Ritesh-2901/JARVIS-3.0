@@ -10,6 +10,18 @@ from __future__ import annotations
 import sys
 import threading
 import time
+from pathlib import Path
+
+# Under pythonw.exe (Desktop shortcut), sys.stdout & sys.stderr are None,
+# which crashes uvicorn's default log formatter. Redirect safely to a log file!
+if sys.stdout is None or sys.stderr is None:
+    _log_dir = Path(__file__).resolve().parent / "data" / "logs"
+    _log_dir.mkdir(parents=True, exist_ok=True)
+    _log_file = open(_log_dir / "jarvis_desktop.log", "a", encoding="utf-8", buffering=1)
+    if sys.stdout is None:
+        sys.stdout = _log_file
+    if sys.stderr is None:
+        sys.stderr = _log_file
 
 import httpx
 import uvicorn
@@ -34,6 +46,7 @@ def _start_embedded_backend(host: str, port: int) -> tuple[uvicorn.Server, threa
         port=port,
         log_level="warning",
         access_log=False,
+        log_config=None,
     )
     server = uvicorn.Server(config)
     thread = threading.Thread(target=server.run, name="jarvis-embedded-backend", daemon=True)
